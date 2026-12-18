@@ -46,7 +46,9 @@
       font-size: clamp(40px, 7vw, 64px); line-height: 1.05; letter-spacing: -.01em;
       margin: 0 0 18px;
     }
-    .lede { max-width: 620px; color: var(--ink-soft); font-size: 18px; margin: 0; }
+    .lede { max-width: 640px; color: var(--ink-soft); font-size: 17px; }
+    .lede p { margin: 0 0 12px; }
+    .lede p:last-child { margin-bottom: 0; }
     .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
     .coffee {
       display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
@@ -171,7 +173,11 @@
   <header class="wrap">
     <p class="eyebrow">Notebook style · 2027</p>
     <h1>Bullet Journal 2027</h1>
-    <p class="lede">A dated, ready-to-print bullet journal for the whole year. Take it as one big file, or just the months and logs you want.</p>
+    <div class="lede">
+      <p>Hey, it's Kyle :) I have been bullet journaling for about five years now, and I have done the last couple of years in a digital format. Each year since then, I've liked to share the journal I'm making for the upcoming year with my friends and family for free.</p>
+      <p>If you have a laptop with pretty good RAM, then the whole-year file should work well for you. For those using lighter machines or maybe a mobile device, I would recommend that you use the modular setup, which has smaller files.</p>
+      <p>I hope you find it useful and have a wonderful year of meaningful steps and great memories!</p>
+    </div>
     <ul class="facts">
       <li>US Letter, 8.5 × 11 in</li>
       <li>Microsoft Word or Google Drive</li>
