@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bullet Journal 2027 · Notebook Style</title>
+  <meta name="description" content="Download the 2027 Notebook-style bullet journal as one file or month by month.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FBF9F5;
+      --card: #FFFFFF;
+      --ink: #2E2C2A;
+      --ink-soft: #4A4845;
+      --muted: #8A857E;
+      --rule: #D8D3CC;
+      --rule-soft: #ECE8E2;
+      --accent: #B5562F;
+      --accent-ink: #FFFFFF;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      /* faint dot grid, like a bullet journal page */
+      background-image: radial-gradient(var(--rule-soft) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header { padding: 72px 0 40px; }
+    .eyebrow {
+      font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); margin: 0 0 14px;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif; font-weight: 400;
+      font-size: clamp(40px, 7vw, 64px); line-height: 1.05; letter-spacing: -.01em;
+      margin: 0 0 18px;
+    }
+    .lede { max-width: 620px; color: var(--ink-soft); font-size: 18px; margin: 0; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+    .facts li::before { content: "•"; color: var(--accent); margin-right: 8px; }
+
+    /* Choice cards */
+    .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 8px 0 64px; }
+    .card {
+      background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column;
+    }
+    .card h2 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 26px; margin: 4px 0 8px; }
+    .card p { color: var(--ink-soft); margin: 0 0 20px; }
+    .card .meta { font-size: 13px; color: var(--muted); margin: 0 0 22px; }
+    .card .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Page illustrations */
+    .art { height: 120px; position: relative; margin: 0 0 22px; }
+    .sheet {
+      position: absolute; width: 74px; height: 96px; background: #fff;
+      border: 1px solid var(--rule); border-radius: 3px;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 13px, var(--rule-soft) 13px 14px);
+      background-position: 0 18px;
+    }
+    .sheet::before { content: ""; position: absolute; left: 9px; top: 8px; width: 30px; height: 4px; border-radius: 2px; background: var(--rule); }
+    .stack .sheet:nth-child(1) { left: 0;  top: 12px; }
+    .stack .sheet:nth-child(2) { left: 7px; top: 8px; }
+    .stack .sheet:nth-child(3) { left: 14px; top: 4px; }
+    .stack .sheet:nth-child(4) { left: 21px; top: 0; }
+    .stack .sheet:nth-child(4)::before { background: var(--accent); }
+    .spread .sheet { top: 10px; width: 52px; height: 68px; }
+    .spread .sheet:nth-child(1) { left: 0; }
+    .spread .sheet:nth-child(2) { left: 60px; top: 2px; }
+    .spread .sheet:nth-child(3) { left: 120px; top: 14px; }
+    .spread .sheet:nth-child(4) { left: 180px; top: 4px; }
+    .spread .sheet:nth-child(2)::before { background: var(--accent); }
+    .spread .sheet::before { width: 22px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 16px; border-radius: 8px; border: 1px solid var(--ink);
+      font: 500 14px/1 Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .btn.primary { background: var(--ink); color: #fff; }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+    .btn.ghost:hover { border-color: var(--ink); }
+    .btn svg { width: 15px; height: 15px; flex: none; }
+    .btn:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Modular section */
+    section.pick { padding: 0 0 72px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 14px; margin-bottom: 22px; }
+    .section-head h2 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 32px; margin: 0; }
+    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    h3 { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 30px 0 12px; }
+
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .tile {
+      display: flex; flex-direction: column; gap: 2px; padding: 14px 14px 12px;
+      background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+      text-decoration: none; position: relative; transition: border-color .15s, transform .15s;
+    }
+    .tile:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .tile .num { padding-right: 22px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .tile .name { font-weight: 500; padding-right: 22px; }
+    .tile .sub { font-size: 12px; color: var(--muted); }
+    .tile .dl { position: absolute; right: 12px; top: 13px; width: 16px; height: 16px; color: var(--muted); }
+    .tile:hover .dl { color: var(--accent); }
+    .tile.wide { grid-column: span 2; }
+
+    /* Tips + footer */
+    .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 28px 0 64px; border-top: 1px solid var(--rule); }
+    .tips h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+    .tips p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+    footer { padding: 24px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); }
+
+    @media (max-width: 720px) {
+      header { padding-top: 48px; }
+      .choices, .tips { grid-template-columns: 1fr; }
+      .tile.wide { grid-column: span 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  </svg>
+
+  <header class="wrap">
+    <p class="eyebrow">Notebook style · 2027</p>
+    <h1>Bullet Journal 2027</h1>
+    <p class="lede">A dated, ready-to-print bullet journal for the whole year. Take it as one big file, or just the months and logs you want.</p>
+    <ul class="facts">
+      <li>US Letter, 8.5 × 11 in</li>
+      <li>Word (.docx), opens in Google Docs too</li>
+      <li>365 dated daily pages</li>
+      <li>Free</li>
+    </ul>
+  </header>
+
+  <main class="wrap">
+    <div class="choices">
+      <article class="card">
+        <div class="art stack" aria-hidden="true"><div class="sheet"></div><div class="sheet"></div><div class="sheet"></div><div class="sheet"></div></div>
+        <p class="eyebrow">Option 1</p>
+        <h2>The whole year</h2>
+        <p>One file, in order: Year At A Glance, then every month with its daily pages, then the logs at the back.</p>
+        <p class="meta">1 file · about 400 pages · 1.6 MB</p>
+        <div class="actions">
+          <a class="btn primary" id="single-download" href="#">
+            <svg><use href="#i-down"/></svg>Download full journal
+          </a>
+          <a class="btn ghost" id="single-view" href="#" target="_blank" rel="noopener">
+            <svg><use href="#i-out"/></svg>Open in Google Drive
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="art spread" aria-hidden="true"><div class="sheet"></div><div class="sheet"></div><div class="sheet"></div><div class="sheet"></div></div>
+        <p class="eyebrow">Option 2</p>
+        <h2>Modular</h2>
+        <p>A separate file for each month (its monthly page plus that month's daily pages), and each log on its own. Take only what you need.</p>
+        <p class="meta">17 files · pick below, or get them all from the folder</p>
+        <div class="actions">
+          <a class="btn primary" href="#modular">
+            <svg><use href="#i-down"/></svg>Choose files
+          </a>
+          <a class="btn ghost" id="folder-view" href="#" target="_blank" rel="noopener">
+            <svg><use href="#i-out"/></svg>Open folder in Drive
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <section class="pick" id="modular">
+      <div class="section-head">
+        <div>
+          <h2>Modular files</h2>
+          <p>Click a file to download it.</p>
+        </div>
+        <a class="btn ghost" id="folder-all" href="#" target="_blank" rel="noopener">
+          <svg><use href="#i-out"/></svg>Get all 17 (Drive → Download all)
+        </a>
+      </div>
+
+      <h3>Months</h3>
+      <div class="grid" id="months"></div>
+
+      <h3>Year &amp; logs</h3>
+      <div class="grid" id="extras"></div>
+    </section>
+
+    <section class="tips" aria-label="Tips">
+      <div>
+        <h4>Printing</h4>
+        <p>Print double-sided on US Letter. The Year At A Glance pages are landscape; everything else is portrait.</p>
+      </div>
+      <div>
+        <h4>Google Docs</h4>
+        <p>Open a file in Drive and choose <em>File → Make a copy</em> to keep an editable version in your own Drive.</p>
+      </div>
+      <div>
+        <h4>Tablets</h4>
+        <p>Export to PDF from Word or Google Docs, then import into your note-taking app to write on it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Made for friends and family. Files are hosted on Google Drive.
+  </footer>
+
+  <script>
+    // Google Drive file IDs. To update a file, replace its ID here.
+    const SINGLE_FILE_ID = "1cJG635uTYkCCYQh4zGxdbffEd7uqkJna";
+    const FOLDER_URL = "https://drive.google.com/drive/folders/1pHUDS_4aF-uvh4H0VFOx8Yf_EZgkpx3_?usp=drive_link";
+
+    const MONTHS = [
+      ["January",   "1qkKX9-1OSasqcAqyY5om9TSn4hIaw9fT", 31],
+      ["February",  "1ZJ2a1S_bkv5nNnJNKuxFcD-Z6u3KiqU-", 28],
+      ["March",     "11dwtXhTQFhzbzkuNISPdGwcZhHYXPbla", 31],
+      ["April",     "15TaRracfJOgmMR6iT5T7aMI7vA9dkFrn", 30],
+      ["May",       "1jCLUKNOTeI2qeXs2P8KAfrI2weTx00RT", 31],
+      ["June",      "1WiUv1lfavz9EE4g4DJMufojuTJPoqb-U", 30],
+      ["July",      "1E89wSCdvZ-7oYYD2oTEZp6DJVg_Nvo3c", 31],
+      ["August",    "1lcTHkCbsYgXvTFbA4CIqdfC_dXFblhjN", 31],
+      ["September", "16yMwOC20o4JFWDr64WMXC1adSNY1BYqL", 30],
+      ["October",   "17baUguMY4lrzrwHMFvoq0tfYyb3XKAJW", 31],
+      ["November",  "19ctYwUT9pWl19DOCmAhZzRzamGYCpBFf", 30],
+      ["December",  "18Nh6zIhNgCyPWKEhfnHHYMxFKlP2klSI", 31],
+    ];
+
+    const EXTRAS = [
+      ["Year At A Glance", "1Y0n2cLqwuY-reGhyPlyKJvK-MN_sqGjN", "Every day of the year, landscape"],
+      ["Good Time Log",    "1LvkjcFKhMfSdEc0GpWbnEyrzyrUDIM1c", "Track energy and engagement"],
+      ["Ideas Log",        "1yYKVvGmyk8Vu0QapDEDxb6sUBBC5BDru", "Work, business, event, date ideas"],
+      ["Wins Log",         "1gMg9IRuvqne4WNSvD2rX0FiwZQmx9LJq", "Record what went well"],
+      ["Gift Ideas",       "1K_X3SaYHVOmorh_Jw3tWiRaqzXi3X8fg", "One card per person"],
+    ];
+
+    const downloadUrl = id => `https://drive.google.com/uc?export=download&id=${id}`;
+    const viewUrl = id => `https://drive.google.com/file/d/${id}/view`;
+
+    document.getElementById("single-download").href = downloadUrl(SINGLE_FILE_ID);
+    document.getElementById("single-view").href = viewUrl(SINGLE_FILE_ID);
+    document.getElementById("folder-view").href = FOLDER_URL;
+    document.getElementById("folder-all").href = FOLDER_URL;
+
+    function tile({ href, num, name, sub, label, wide }) {
+      const a = document.createElement("a");
+      a.className = "tile" + (wide ? " wide" : "");
+      a.href = href;
+      a.setAttribute("aria-label", label);
+      a.innerHTML = `${num ? `<span class="num">${num}</span>` : ""}
+        <span class="name">${name}</span>
+        <span class="sub">${sub}</span>
+        <svg class="dl" aria-hidden="true"><use href="#i-down"/></svg>`;
+      return a;
+    }
+
+    const months = document.getElementById("months");
+    MONTHS.forEach(([name, id, days], i) => {
+      months.appendChild(tile({
+        href: downloadUrl(id),
+        num: String(i + 1).padStart(2, "0"),
+        name,
+        sub: `Monthly + ${days} days`,
+        label: `Download ${name} 2027 (monthly page and ${days} daily pages)`,
+      }));
+    });
+
+    const extras = document.getElementById("extras");
+    EXTRAS.forEach(([name, id, sub]) => {
+      extras.appendChild(tile({
+        href: downloadUrl(id),
+        name,
+        sub,
+        label: `Download ${name} 2027`,
+        wide: name === "Year At A Glance",
+      }));
+    });
+  </script>
+</body>
+</html>
