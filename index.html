@@ -104,18 +104,31 @@
     .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
     h3 { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 30px 0 12px; }
 
-    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     .tile {
       display: flex; flex-direction: column; gap: 2px; padding: 14px 14px 12px;
       background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
-      text-decoration: none; position: relative; transition: border-color .15s, transform .15s;
+      transition: border-color .15s;
     }
-    .tile:hover { border-color: var(--ink); transform: translateY(-1px); }
-    .tile .num { padding-right: 22px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .tile .name { font-weight: 500; padding-right: 22px; }
+    .tile:hover { border-color: var(--ink); }
+    .tile .num { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .tile .name { font-weight: 500; }
     .tile .sub { font-size: 12px; color: var(--muted); }
-    .tile .dl { position: absolute; right: 12px; top: 13px; width: 16px; height: 16px; color: var(--muted); }
-    .tile:hover .dl { color: var(--accent); }
+    .tile .links { display: flex; gap: 6px; margin-top: auto; padding-top: 10px; }
+    .tile .links a {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 6px; border: 1px solid var(--rule); border-radius: 6px;
+      font-size: 12px; font-weight: 500; text-decoration: none; color: var(--ink);
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .tile .links a svg { width: 12px; height: 12px; flex: none; }
+    .tile .links a.word:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .tile .links a.drive:hover { border-color: var(--ink); }
+    .tile .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #months { grid-template-columns: repeat(4, 1fr); }
+    #extras { grid-template-columns: repeat(6, 1fr); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin: 0; }
+    .legend b { color: var(--ink-soft); font-weight: 600; }
     .tile.wide { grid-column: span 2; }
 
     /* Tips + footer */
@@ -124,10 +137,14 @@
     .tips p { margin: 0; color: var(--ink-soft); font-size: 14px; }
     footer { padding: 24px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); }
 
+    @media (max-width: 900px) and (min-width: 721px) {
+      #months { grid-template-columns: repeat(3, 1fr); }
+      #extras { grid-template-columns: repeat(3, 1fr); }
+    }
     @media (max-width: 720px) {
       header { padding-top: 48px; }
       .choices, .tips { grid-template-columns: 1fr; }
-      .tile.wide { grid-column: span 1; }
+      #months, #extras { grid-template-columns: repeat(2, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
@@ -144,7 +161,7 @@
     <p class="lede">A dated, ready-to-print bullet journal for the whole year. Take it as one big file, or just the months and logs you want.</p>
     <ul class="facts">
       <li>US Letter, 8.5 × 11 in</li>
-      <li>Word (.docx), opens in Google Docs too</li>
+      <li>Microsoft Word or Google Drive</li>
       <li>365 dated daily pages</li>
       <li>Free</li>
     </ul>
@@ -160,10 +177,10 @@
         <p class="meta">1 file · about 400 pages · 1.6 MB</p>
         <div class="actions">
           <a class="btn primary" id="single-download" href="#">
-            <svg><use href="#i-down"/></svg>Download full journal
+            <svg><use href="#i-down"/></svg>Word (.docx)
           </a>
           <a class="btn ghost" id="single-view" href="#" target="_blank" rel="noopener">
-            <svg><use href="#i-out"/></svg>Open in Google Drive
+            <svg><use href="#i-out"/></svg>Google Drive
           </a>
         </div>
       </article>
@@ -173,13 +190,13 @@
         <p class="eyebrow">Option 2</p>
         <h2>Modular</h2>
         <p>A separate file for each month (its monthly page plus that month's daily pages), and each log on its own. Take only what you need.</p>
-        <p class="meta">17 files · pick below, or get them all from the folder</p>
+        <p class="meta">17 files · get them all, or <a href="#modular">pick individual files</a></p>
         <div class="actions">
-          <a class="btn primary" href="#modular">
-            <svg><use href="#i-down"/></svg>Choose files
+          <a class="btn primary" id="zip-download" href="#">
+            <svg><use href="#i-down"/></svg>Word (.zip, all 17)
           </a>
           <a class="btn ghost" id="folder-view" href="#" target="_blank" rel="noopener">
-            <svg><use href="#i-out"/></svg>Open folder in Drive
+            <svg><use href="#i-out"/></svg>Google Drive folder
           </a>
         </div>
       </article>
@@ -189,11 +206,8 @@
       <div class="section-head">
         <div>
           <h2>Modular files</h2>
-          <p>Click a file to download it.</p>
+          <p class="legend"><span><b>Word</b> downloads a .docx</span><span><b>Drive</b> opens it in Google Drive, where you can make your own copy</span></p>
         </div>
-        <a class="btn ghost" id="folder-all" href="#" target="_blank" rel="noopener">
-          <svg><use href="#i-out"/></svg>Get all 17 (Drive → Download all)
-        </a>
       </div>
 
       <h3>Months</h3>
@@ -220,12 +234,15 @@
   </main>
 
   <footer class="wrap">
-    Made for friends and family. Files are hosted on Google Drive.
+    Made for friends and family. Word files are hosted here on GitHub; Drive copies are on Google Drive.
   </footer>
 
   <script>
-    // Google Drive file IDs. To update a file, replace its ID here.
+    // Word files live in /files in this repo; Drive copies are linked by file ID.
+    // To update a file: replace it in /files AND in Drive (then paste the new Drive ID here).
     const SINGLE_FILE_ID = "1cJG635uTYkCCYQh4zGxdbffEd7uqkJna";
+    const SINGLE_FILE_NAME = "Notebook Style Bullet Journal 2027.docx";
+    const ZIP_NAME = "Modular Journal 2027.zip";
     const FOLDER_URL = "https://drive.google.com/drive/folders/1pHUDS_4aF-uvh4H0VFOx8Yf_EZgkpx3_?usp=drive_link";
 
     const MONTHS = [
@@ -251,44 +268,46 @@
       ["Gift Ideas",       "1K_X3SaYHVOmorh_Jw3tWiRaqzXi3X8fg", "One card per person"],
     ];
 
-    const downloadUrl = id => `https://drive.google.com/uc?export=download&id=${id}`;
-    const viewUrl = id => `https://drive.google.com/file/d/${id}/view`;
+    const wordUrl = name => "files/" + encodeURIComponent(name);
+    const driveUrl = id => `https://drive.google.com/file/d/${id}/view`;
 
-    document.getElementById("single-download").href = downloadUrl(SINGLE_FILE_ID);
-    document.getElementById("single-view").href = viewUrl(SINGLE_FILE_ID);
+    document.getElementById("single-download").href = wordUrl(SINGLE_FILE_NAME);
+    document.getElementById("single-download").setAttribute("download", SINGLE_FILE_NAME);
+    document.getElementById("single-view").href = driveUrl(SINGLE_FILE_ID);
+    document.getElementById("zip-download").href = wordUrl(ZIP_NAME);
+    document.getElementById("zip-download").setAttribute("download", ZIP_NAME);
     document.getElementById("folder-view").href = FOLDER_URL;
-    document.getElementById("folder-all").href = FOLDER_URL;
 
-    function tile({ href, num, name, sub, label, wide }) {
-      const a = document.createElement("a");
-      a.className = "tile" + (wide ? " wide" : "");
-      a.href = href;
-      a.setAttribute("aria-label", label);
-      a.innerHTML = `${num ? `<span class="num">${num}</span>` : ""}
+    function tile({ file, id, num, name, sub, wide }) {
+      const div = document.createElement("div");
+      div.className = "tile" + (wide ? " wide" : "");
+      div.innerHTML = `${num ? `<span class="num">${num}</span>` : ""}
         <span class="name">${name}</span>
         <span class="sub">${sub}</span>
-        <svg class="dl" aria-hidden="true"><use href="#i-down"/></svg>`;
-      return a;
+        <span class="links">
+          <a class="word" href="${wordUrl(file)}" download="${file}" aria-label="Download ${name} 2027 as a Word file">
+            <svg aria-hidden="true"><use href="#i-down"/></svg>Word</a>
+          <a class="drive" href="${driveUrl(id)}" target="_blank" rel="noopener" aria-label="Open ${name} 2027 in Google Drive">
+            <svg aria-hidden="true"><use href="#i-out"/></svg>Drive</a>
+        </span>`;
+      return div;
     }
 
     const months = document.getElementById("months");
     MONTHS.forEach(([name, id, days], i) => {
+      const num = String(i + 1).padStart(2, "0");
       months.appendChild(tile({
-        href: downloadUrl(id),
-        num: String(i + 1).padStart(2, "0"),
-        name,
+        file: `2027-${num} - ${name}.docx`,
+        id, num, name,
         sub: `Monthly + ${days} days`,
-        label: `Download ${name} 2027 (monthly page and ${days} daily pages)`,
       }));
     });
 
     const extras = document.getElementById("extras");
     EXTRAS.forEach(([name, id, sub]) => {
       extras.appendChild(tile({
-        href: downloadUrl(id),
-        name,
-        sub,
-        label: `Download ${name} 2027`,
+        file: `${name} 2027.docx`,
+        id, name, sub,
         wide: name === "Year At A Glance",
       }));
     });

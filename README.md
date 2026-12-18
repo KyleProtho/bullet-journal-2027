@@ -18,9 +18,13 @@ A dated, ready-to-print 2027 bullet journal (US Letter, Word .docx).
 | Single file | The whole year in one document (about 400 pages) |
 | Modular | One file per month, plus each log on its own |
 
-Files are hosted on Google Drive. The download page links straight to each one.
+Every file comes two ways:
 
-## Updating the links
+- **Microsoft Word**: the `.docx` files in [`files/`](files/), plus `Modular Journal 2027.zip` with all 17 modular files.
+- **Google Drive**: the same files, to view or copy into your own Drive.
 
-Drive file IDs are at the bottom of `index.html` (`SINGLE_FILE_ID`, `FOLDER_URL`, `MONTHS`, `EXTRAS`).
-To swap a file, upload the new version in Drive and paste its ID in place of the old one.
+## Updating a file
+
+1. Replace it in `files/` (and rebuild the zip if it's a modular file).
+2. Upload the new version to Drive and paste its file ID into the bottom of `index.html`
+   (`SINGLE_FILE_ID`, `FOLDER_URL`, `MONTHS`, `EXTRAS`).
